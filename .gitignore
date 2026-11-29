@@ -1,0 +1,9 @@
+node_modules/
+/dist/
+/work/
+/st-sandbox/
+.DS_Store
+*.log
+card-to-galgame-skill.zip
+Image_1795018684079_255.png
+seaside-aoi-galgame.png

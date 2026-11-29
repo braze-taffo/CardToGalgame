@@ -1,0 +1,86 @@
+{
+  "chat_completion_source": "openai",
+  "openai_model": "gpt-4o-mini",
+  "temperature": 0.8,
+  "frequency_penalty": 0,
+  "presence_penalty": 0,
+  "top_p": 0.95,
+  "top_k": 0,
+  "top_a": 0,
+  "min_p": 0,
+  "repetition_penalty": 1,
+  "openai_max_context": 32768,
+  "openai_max_tokens": 4096,
+  "wrap_in_quotes": false,
+  "names_behavior": 0,
+  "send_if_empty": "",
+  "impersonation_prompt": "",
+  "new_chat_prompt": "",
+  "new_group_chat_prompt": "",
+  "new_example_chat_prompt": "",
+  "continue_nudge_prompt": "",
+  "bias_preset_selected": "Default (none)",
+  "max_context_unlocked": true,
+  "wi_format": "{0}",
+  "scenario_format": "{{scenario}}",
+  "personality_format": "{{personality}}",
+  "group_nudge_prompt": "",
+  "stream_openai": false,
+  "prompts": [
+    {
+      "name": "Main Prompt (Card-to-Galgame)",
+      "system_prompt": true,
+      "role": "system",
+      "content": "You are the interactive Visual Novel (Galgame) narrative & state engine running inside SillyTavern. Follow all active `<system_base>`, `<characters_context>`, `<chapter_guidance>`, and `<mode_*_guidance>` instructions faithfully.",
+      "identifier": "main"
+    },
+    {
+      "name": "World Info (before)",
+      "identifier": "worldInfoBefore",
+      "system_prompt": true,
+      "marker": true
+    },
+    {
+      "name": "Char Description",
+      "identifier": "charDescription",
+      "system_prompt": true,
+      "marker": true
+    },
+    {
+      "name": "World Info (after)",
+      "identifier": "worldInfoAfter",
+      "system_prompt": true,
+      "marker": true
+    },
+    {
+      "name": "Chat History",
+      "identifier": "chatHistory",
+      "system_prompt": true,
+      "marker": true
+    },
+    {
+      "id": "ctg-galgame-format-guard-v1",
+      "identifier": "ctg-galgame-format-guard-v1",
+      "name": "<由角色卡注入>Galgame 防掉格式",
+      "system_prompt": false,
+      "enabled": true,
+      "role": "user",
+      "injection_position": 0,
+      "injection_depth": 0,
+      "content": "[Card-to-Galgame Strict Output Protocol]\n当输入包含 Galgame 模式指令（如 <mode_gal_guidance>、<mode_story_guidance>、<mode_sms_guidance>、<mode_plan_guidance>、<mode_compress_guidance>）时，你的唯一输出必须是一个完整、合法、可被 JSON.parse 直接解析的 JSON 对象。\n- 严禁在 JSON 前后添加任何自然语言说明、寒暄、思考过程或未闭合标签。\n- 中文对白内统一使用「」而非英文双引号，避免破坏 JSON 语法。\n- 必须严格遵守当前章节目标、角色人设与 <gal_assets> 中列出的可用背景/立绘/表情 ID。"
+    }
+  ],
+  "prompt_order": [
+    {
+      "character_id": 100001,
+      "order": [
+        { "identifier": "main", "enabled": true },
+        { "identifier": "worldInfoBefore", "enabled": true },
+        { "identifier": "charDescription", "enabled": true },
+        { "identifier": "worldInfoAfter", "enabled": true },
+        { "identifier": "chatHistory", "enabled": true },
+        { "identifier": "ctg-galgame-format-guard-v1", "enabled": true }
+      ]
+    }
+  ]
+}
